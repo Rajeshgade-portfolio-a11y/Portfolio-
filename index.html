@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajesh Gade - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #030a1c;
+            --container-bg: #071129;
+            --text-main: #ffffff;
+            --text-sub: #b0b8c9;
+            --accent-color: #3b82f6; /* Blue */
+            --accent-glow: #1d4ed8;
+            --border-color: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Background Gradient and Glows */
+        #bg-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 10%, #0d1e3d 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, #0d1e3d 0%, transparent 40%);
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Header / Navbar */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-rg {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .glow-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: 0 0 60px 20px var(--accent-glow);
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .job-title-tag {
+            background-color: #1a2c4e;
+            color: #d1d5db;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
+            color: var(--accent-color);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            color: var(--text-sub);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+
+        /* Generic Card Style */
+        .card {
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* About & Stats */
+        .about-stats-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .about-text {
+            color: var(--text-sub);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-item {
+            background-color: #0b1c3d;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        /* Work Experience */
+        .experience-item {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .company-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+            border: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        .company-logo img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .experience-details {
+            flex: 1;
+        }
+
+        .company-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .job-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin: 2px 0;
+        }
+
+        .duration {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+        }
+
+        .responsibilities {
+            list-style-type: none;
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .responsibilities li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 5px;
+        }
+
+        .responsibilities li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Skills, Education, Personal */
+        .skills-edu-personal-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 5px;
+        }
+
+        .progress-bar-bg {
+            background-color: #1a2c4e;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background-color: var(--accent-color);
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .edu-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .edu-icon-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1a2c4e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .edu-icon {
+            font-size: 24px;
+            color: var(--accent-color);
+        }
+
+        .edu-degree {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .edu-status {
+            font-size: 14px;
+            color: #4ade80; /* Green */
+        }
+
+        /* Personal Info */
+        .personal-info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .info-label {
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        /* Contact Footer */
+        .contact-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .contact-icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .copyright-section {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 12px;
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        /* Scroll Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 18px;
+            z-index: 100;
+            transition: opacity 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-section { flex-direction: column; text-align: center; }
+            .action-btns { justify-content: center; }
+            .profile-pic-container { width: 250px; height: 250px; }
+            .glow-ring { width: 300px; height: 300px; }
+            .about-stats-container, .skills-edu-personal-container { grid-template-columns: 1fr; }
+            .contact-footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 36px; }
+            .contact-footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-overlay"></div>
+
+    <div class="main-container">
+        <header>
+            <div class="logo">
+                <span class="logo-rg">RG</span> Rajesh Gade
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="Rajesh_Gade_CV.png" download class="action-btn btn-primary" style="padding: 8px 15px; font-size: 14px;">
+                <i class="fas fa-download"></i> Download CV
+            </a>
+        </header>
+
+        <section class="hero-section" id="home">
+            <div class="profile-pic-container">
+                <img src="profile.jpg" alt="Rajesh Gade" class="profile-pic">
+                <div class="glow-ring"></div>
+            </div>
+            <div class="hero-content">
+                <div class="job-title-tag">TEAM MANAGER - INSTAMART</div>
+                <h1>Rajesh Bhaskar Gade</h1>
+                <p class="sub-title">Warehouse Operations | Store Management | Inventory | Logistics</p>
+                <p class="hero-description">
+                    Dedicated and results-oriented professional with 6+ years of experience in warehouse management, inventory control, store operations, and supply chain coordination. Proven ability to lead teams, streamline processes, reduce costs, and deliver excellent customer satisfaction. Currently managing operations at Instamart.
+                </p>
+                <div class="action-btns">
+                    <a href="Rajesh_Gade_CV.png" download class="action-btn btn-primary">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                    <a href="#contact" class="action-btn btn-secondary">
+                        <i class="fas fa-comment-dots"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-stats-container" id="about">
+            <div class="card">
+                <h2><i class="far fa-user"></i> About Me</h2>
+                <div class="about-text">
+                    I have worked with reputed organizations like MR.DIY and Star Bazaar (A Tata Enterprise), handling end-to-end operations efficiently. My expertise lies in managing large-scale operations (7,000+ sq. ft. area), diverse inventories (4,000+ SKUs), and implementing process compliance. My goal is to leverage my skills to contribute to organizational growth while achieving operational excellence.
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item card">
+                    <i class="fas fa-business-time stat-icon"></i>
+                    <div class="stat-value">6+</div>
+                    <div class="stat-label">Years of Exp.</div>
+                </div>
+                <div class="stat-item card">
+                    <i class="far fa-building stat-icon"></i>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Companies</div>
+                </div>
+                <div class="stat-item card">
+                    <i class="fas fa-cubes stat-icon"></i>
+                    <div class="stat-value">4000+</div>
+                    <div class="stat-label">SKUs Managed</div>
+                </div>
+                <div class="stat-item card">
+                    <i class="fas fa-map-marked-alt stat-icon"></i>
+                    <div class="stat-value">7,000+</div>
+                    <div class="stat-label">Sq. Ft. Handled</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card work-experience-section" id="experience">
+            <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+            
+            <div class="experience-item">
+                <div class="company-logo">
+                    <img src="Instamart.png" alt="Instamart">
+                </div>
+                <div class="experience-details">
+                    <div class="company-name">Instamart</div>
+                    <div class="job-title">Team Manager</div>
+                    <div class="duration">2025 - Present (Working)</div>
+                    <ul class="responsibilities">
+                        <li>Responsible for whole store operation and Inventory management.</li>
+                        <li>Driving operational efficiency in quick commerce logistics.</li>
+                        <li>P&L analysis, Cost Analysis, and monitoring store and city-level reports.</li>
+                        <li>Root cause analysis of reports and metrics dashboard.</li>
+                        <li>Maintaining fill rate and ensuring customer satisfaction through F&V quality.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="company-logo">
+                    <img src="diy.png" alt="MR.DIY">
+                </div>
+                <div class="experience-details">
+                    <div class="company-name">MR.DIY (Dua Lima Retail Pvt Ltd)</div>
+                    <div class="job-title">Team Leader – Support Team</div>
+                    <div class="duration">June 2024 - January 2025</div>
+                    <ul class="responsibilities">
+                        <li>Managed overall store operations and inventory (DC & LMD).</li>
+                        <li>Coordinated with teams for smooth logistics and supply chain.</li>
+                        <li>Monitored reports, ensured process compliance and customer satisfaction.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="company-logo">
+                    <img src="star.png" alt="Star Bazaar">
+                </div>
+                <div class="experience-details">
+                    <div class="company-name">Star Bazaar (A Tata Enterprise)</div>
+                    <div class="job-title">Warehouse Specialist / Stock Control / Cash Coordinator</div>
+                    <div class="duration">September 2018 - January 2024</div>
+                    <ul class="responsibilities">
+                        <li>Handled warehouse and store inventory operations.</li>
+                        <li>Managed POS cash, banking, and account management.</li>
+                        <li>Worked on SAP & CIMCSD systems and coordinated with vendors/DC teams.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills-edu-personal-container">
+            <div class="card skills-section" id="skills">
+                <h2><i class="fas fa-cogs"></i> Key Skills</h2>
+                <div class="skill-item">
+                    <div class="skill-name">Inventory Management <span>95%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Warehouse Operations <span>92%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 92%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Team Leadership <span>95%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">SAP System Knowledge <span>90%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 90%;"></div></div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="card education-section" id="education">
+                    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                    <div class="edu-item">
+                        <div class="edu-icon-container"><i class="fas fa-user-graduate edu-icon"></i></div>
+                        <div>
+                            <div class="edu-degree">Bachelor of Commerce (B.Com)</div>
+                            <div class="edu-status">Completed <i class="fas fa-check-circle"></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card personal-info-section">
+                    <h2><i class="fas fa-user-circle"></i> Personal Info</h2>
+                    <div class="personal-info-grid">
+                        <div class="info-item"><span class="info-label">Birth Date</span><span class="info-value">01/01/2000</span></div>
+                        <div class="info-item"><span class="info-label">Gender</span><span class="info-value">Male</span></div>
+                        <div class="info-item"><span class="info-label">Marital Status</span><span class="info-value">Married</span></div>
+                        <div class="info-item"><span class="info-label">Address (Pune)</span><span class="info-value">Manjri Bk.-412307</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card contact-section" id="contact" style="background-color: transparent; border: none; padding: 0;">
+            <h2 style="padding-left: 10px;"><i class="fas fa-envelope-open-text"></i> Contact Me</h2>
+            <div class="contact-footer-grid">
+                
+                <div class="contact-card">
+                    <div class="contact-icon-circle" style="background-color: #3b82f6;"><i class="fas fa-phone"></i></div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">9359126737</div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon-circle" style="background-color: #a855f7;"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">rjgade5577@gmail.com</div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-circle" style="background-color: #10b981;"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-label">Location</div>
+                    <div class="contact-value">Pune, India</div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-circle" style="background-color: #f59e0b;"><i class="fas fa-language"></i></div>
+                    <div class="contact-label">Languages</div>
+                    <div class="contact-value">English, Marathi, Hindi</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="copyright-section">
+            © 2024 Rajesh Bhaskar Gade. All Rights Reserved.
+        </div>
+
+    </div>
+
+    <a href="#home" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+
+</body>
+</html>
